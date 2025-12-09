@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>시계 위젯</title>
+    <title>투명 배경 시계 위젯</title>
     <style>
         * {
             margin: 0;
@@ -17,10 +17,12 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* 배경색을 투명으로 변경했습니다 */
+            background-color: transparent; 
         }
 
         .clock-container {
+            /* 유리 효과 유지를 위해 배경색을 약간의 흰색 투명도로 설정 */
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border-radius: 30px;
@@ -31,7 +33,7 @@
         }
 
         .date {
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(255, 255, 255, 0.9); /* 글자색이 흰색 계열이므로 밝은 배경에서는 안 보일 수 있습니다 */
             font-size: 20px;
             font-weight: 300;
             margin-bottom: 20px;
@@ -78,33 +80,15 @@
         }
 
         @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 0.5;
-                transform: scale(1.2);
-            }
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
         }
 
-        /* 작은 화면 대응 */
         @media (max-width: 768px) {
-            .clock-container {
-                padding: 30px 40px;
-            }
-            
-            .time {
-                font-size: 56px;
-            }
-            
-            .date {
-                font-size: 16px;
-            }
-            
-            .day {
-                font-size: 20px;
-            }
+            .clock-container { padding: 30px 40px; }
+            .time { font-size: 56px; }
+            .date { font-size: 16px; }
+            .day { font-size: 20px; }
         }
     </style>
 </head>
@@ -122,32 +106,20 @@
     <script>
         function updateClock() {
             const now = new Date();
-            
-            // 시간
             const hours = String(now.getHours()).padStart(2, '0');
             const minutes = String(now.getMinutes()).padStart(2, '0');
             const seconds = String(now.getSeconds()).padStart(2, '0');
-            
-            // 날짜
             const year = now.getFullYear();
             const month = String(now.getMonth() + 1).padStart(2, '0');
             const date = String(now.getDate()).padStart(2, '0');
-            
-            // 요일
             const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-            const dayName = days[now.getDay()];
             
-            // 업데이트
             document.getElementById('time').textContent = `${hours}:${minutes}`;
             document.getElementById('date').textContent = `${year}년 ${month}월 ${date}일`;
-            document.getElementById('day').textContent = dayName;
+            document.getElementById('day').textContent = days[now.getDay()];
             document.getElementById('seconds').textContent = `${seconds}초`;
         }
-
-        // 초기 실행
         updateClock();
-        
-        // 1초마다 업데이트
         setInterval(updateClock, 1000);
     </script>
 </body>
